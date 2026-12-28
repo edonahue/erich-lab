@@ -129,6 +129,13 @@ for (const contentPath of contentFiles) {
     if (!(await exists(legacyPath))) fail(`${relative}: legacy compatibility entry is missing: ${legacyEntry}`);
   }
 
+  // The project page links what the frontmatter says, the builder makes what
+  // the manifest says.
+  const built = (manifest.downloads || []).map((download) => download.href);
+  for (const [, href] of frontmatter.matchAll(/^\s+href:\s*['"]?(\/downloads\/[^'"\s]+)/gm)) {
+    if (!built.includes(href)) fail(`${relative}: the page links ${href}, which experiment.json does not build`);
+  }
+
   for (const download of manifest.downloads || []) {
     offlineDownloads += 1;
     if (!download.href?.startsWith('/downloads/')) {
