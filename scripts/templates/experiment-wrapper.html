@@ -141,13 +141,7 @@
         <a href="{{PROJECT_PATH}}">Project notes</a>
         {{DOWNLOAD_LINKS}}
         <a class="nav-secondary" href="{{MAIN_SITE_URL}}">Main website</a>
-        <button
-          class="theme-toggle"
-          type="button"
-          aria-label="Switch to light theme"
-          aria-pressed="false"
-          data-theme-toggle
-        >
+        <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" data-theme-toggle>
           <span aria-hidden="true"></span>
         </button>
       </div>
@@ -176,7 +170,6 @@
           }
           meta?.setAttribute('content', next === 'light' ? '#f3f0e7' : '#111820');
           const light = next === 'light';
-          toggle?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
           toggle?.setAttribute('aria-pressed', String(light));
           syncFrame(next);
         };

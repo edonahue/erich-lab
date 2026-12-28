@@ -68,18 +68,21 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  $$('.topnav [role="tab"]').forEach((tab, index, tabs) => {
+  $$('.topnav [role="tab"]').forEach((tab, _index, tabs) => {
     tab.addEventListener('click', () => activateTab(tab));
     tab.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
+      // The personalized view hides some tabs; the keys skip those.
+      const shown = tabs.filter((item) => item.offsetParent !== null);
+      const index = shown.indexOf(tab);
       let next = index;
-      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + shown.length) % shown.length;
+      if (event.key === 'ArrowRight') next = (index + 1) % shown.length;
       if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tabs.length - 1;
-      activateTab(tabs[next]);
-      tabs[next].focus();
+      if (event.key === 'End') next = shown.length - 1;
+      activateTab(shown[next]);
+      shown[next].focus();
     });
   });
 
